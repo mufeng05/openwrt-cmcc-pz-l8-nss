@@ -1,0 +1,13 @@
+{
+	"admin/system/ledoff": {
+		"title": "指示灯",
+		"order": 60,
+		"action": {
+			"type": "view",
+			"path": "ledoff/ledoff"
+		},
+		"depends": {
+			"acl": [ "luci-app-ledoff" ]
+		}
+	}
+}

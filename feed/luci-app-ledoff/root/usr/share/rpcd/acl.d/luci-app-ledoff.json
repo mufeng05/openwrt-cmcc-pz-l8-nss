@@ -1,0 +1,11 @@
+{
+	"luci-app-ledoff": {
+		"description": "Grant access to LED off control configuration",
+		"read": {
+			"uci": [ "ledoff" ]
+		},
+		"write": {
+			"uci": [ "ledoff" ]
+		}
+	}
+}

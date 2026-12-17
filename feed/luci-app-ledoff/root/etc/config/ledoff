@@ -1,0 +1,5 @@
+config ledoff 'main'
+	option enabled '1'
+	option disable_led '0'
+	option start_time '00:00'
+	option end_time '07:00'

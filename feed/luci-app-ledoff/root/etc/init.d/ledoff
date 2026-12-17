@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+
+USE_PROCD=1
+
+START=99
+STOP=10
+
+start_service() {
+	procd_open_instance
+	procd_set_param command /bin/sh /usr/share/ledoff/ledoff.sh daemon
+	procd_set_param respawn 3600 5 0
+	procd_close_instance
+}

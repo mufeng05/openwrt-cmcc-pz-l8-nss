@@ -247,6 +247,7 @@ jobs:
             CONFIG_NSS_DRV_WIFIOFFLOAD_ENABLE \
             CONFIG_NSS_FIRMWARE_VERSION_12_5 \
             CONFIG_LUCI_LANG_zh_Hans \
+            CONFIG_PACKAGE_luci-app-ledoff \
             CONFIG_PACKAGE_luci-i18n-base-zh-cn \
             CONFIG_PACKAGE_luci-theme-argon
           do
@@ -744,6 +745,12 @@ jobs:
           [ -f "$out/packages.adb" ] || { echo "::error::no package index in $out"; exit 1; }
           compgen -G "$out/kmod-qca-nss-drv-*.apk" >/dev/null \
             || { echo "::error::kmod-qca-nss-drv missing from the staged repository"; exit 1; }
+          # luci-app-ledoff comes from our own feed; it is all-arch, so it is
+          # built into bin/packages/<arch>/pzl8 and only reaches the site via
+          # the copy above.  Absent means the seed lost the package or the
+          # local feed did not build.
+          compgen -G "$out/luci-app-ledoff-*.apk" >/dev/null \
+            || { echo "::error::luci-app-ledoff missing from the staged repository"; exit 1; }
           # The =m kmods live in bin/targets/.../packages rather than
           # bin/packages/<arch>/<feed> because they are target-specific, and
           # this step copies that whole directory - but nothing has proven
